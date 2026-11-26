@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import logging as log
 import random
+from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
+import yaml
 from ftag.hdf5 import H5Reader
+from yamlinclude import YamlIncludeConstructor
 
 from upp.stages.hist import bin_global_objects
 from upp.stages.interpolation import subdivide_bins, upscale_array_regionally
@@ -22,6 +25,11 @@ if TYPE_CHECKING:  # pragma: no cover
     from upp.classes.region import Region
 
 random.seed(42)
+
+# support inclusion of yaml files in the config dir
+YamlIncludeConstructor.add_to_loader_class(
+    loader_class=yaml.SafeLoader, base_dir=Path(__file__).parent.parent / "configs"
+)
 
 
 def select_batch(batch: dict, idx) -> dict:
@@ -522,18 +530,19 @@ class Resampling:
             # Set sampling fraction
             self.set_component_sampling_fractions(component=iter_component)
 
-            # Check that enough objects are available
-            sampling_fraction = 1 if self.skip else self.config.sampling_fraction
-            log.info(
-                "[bold green]Checking requested num_global_objects based on a sampling fraction of"
-                f" {sampling_fraction}..."
-            )
-            frac = iter_component.sampling_fraction if self.select_func else 1
-            iter_component.check_num_global_objects(
-                iter_component.num_global_objects,
-                sampling_fraction=frac,
-                cuts=iter_component.cuts,
-            )
+            # Check that enough objects are available (not needed when resampling is skipped)
+            if not self.skip:
+                sampling_fraction = self.config.sampling_fraction
+                log.info(
+                    "[bold green]Checking requested num_global_objects based on a sampling fraction of"
+                    f" {sampling_fraction}..."
+                )
+                frac = iter_component.sampling_fraction if self.select_func else 1
+                iter_component.check_num_global_objects(
+                    iter_component.num_global_objects,
+                    sampling_fraction=frac,
+                    cuts=iter_component.cuts,
+                )
 
         # Create check variable to ensure at least one region was processed
         region_processed = not region
