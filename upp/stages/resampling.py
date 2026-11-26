@@ -523,17 +523,18 @@ class Resampling:
             self.set_component_sampling_fractions(component=iter_component)
 
             # Check that enough objects are available
-            sampling_fraction = 1 if self.skip else self.config.sampling_fraction
-            log.info(
-                "[bold green]Checking requested num_global_objects based on a sampling fraction of"
-                f" {sampling_fraction}..."
-            )
-            frac = iter_component.sampling_fraction if self.select_func else 1
-            iter_component.check_num_global_objects(
-                iter_component.num_global_objects,
-                sampling_fraction=frac,
-                cuts=iter_component.cuts,
-            )
+            if not self.skip:
+                sampling_fraction = self.config.sampling_fraction
+                log.info(
+                    "[bold green]Checking requested num_global_objects based on a"
+                    f" sampling fraction of {sampling_fraction}..."
+                )
+                frac = iter_component.sampling_fraction
+                iter_component.check_num_global_objects(
+                    iter_component.num_global_objects,
+                    sampling_fraction=frac,
+                    cuts=iter_component.cuts,
+                )
 
         # Create check variable to ensure at least one region was processed
         region_processed = not region
