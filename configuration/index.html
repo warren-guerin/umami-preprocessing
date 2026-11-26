@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -16,6 +18,7 @@
       
       
       
+      
         <link rel="prev" href="../reweighting/">
       
       
@@ -26,7 +29,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.3">
     
     
       
@@ -37,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.0006804e.min.css">
       
         
           
         
         <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -105,9 +109,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -159,9 +164,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -1268,12 +1274,13 @@ Selecting only a subset of variables keeps the output files lightweight, and ens
 Each key under <code>variables:</code> corresponds to a dataset name in the TDD h5 file (e.g. <code>jets</code>, <code>tracks</code>, <code>hits</code>).
 The combined set of variables in <code>inputs</code> and <code>labels</code> are carried over to the output files to a dataset with the same name as the input dataset.
 Internally, UPP will compute normalisation parameters for variables in the <code>inputs</code>, and compute class weightings (for categorical labels) for variables in the <code>labels</code> block.</p>
-<p>Alternatively include the variables from your custom variable config by providing the full path to the file after an include statement.
+<p>Alternatively include the variables from your custom variable config with an include statement.
 The file you provide should have the same structure as shown above but without <code>variable:</code> level.
+Relative paths are looked up next to your preprocessing config first.
 For example:
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">variables</span><span class="p">:</span><span class="w"> </span><span class="kt">!include</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xbb-variables.yaml</span>
 </span></code></pre></div></p>
-<p>One can also import variable configs already provided in this package under <code>upp/configs/</code> by using the yaml file name, e.g.:</p>
+<p>If the file is not found there, UPP falls back to the configs provided in this package under <code>upp/configs/</code>, so these can be used by their file name, e.g.:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">variables</span><span class="p">:</span><span class="w"> </span><span class="kt">!include</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variables.yaml</span>
 </span></code></pre></div>
 <details class="info">
@@ -1461,7 +1468,7 @@ Any omitted option uses the default defined by this class.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.num_global_objects_plotting">num_global_objects_plotting</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1473,7 +1480,7 @@ Any omitted option uses the default defined by this class.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.variable_labels">variable_labels</span></code></td>
             <td>
-                  <code>(<span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1486,7 +1493,7 @@ User-provided labels are merged with the default pT, eta, and mass labels.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.sample_labels">sample_labels</span></code></td>
             <td>
-                  <code>(<span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1498,7 +1505,7 @@ default ttbar and zprime labels.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.ylabel">ylabel</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1510,7 +1517,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.atlas_first_tag">atlas_first_tag</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1521,7 +1528,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.atlas_second_tag">atlas_second_tag</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1532,7 +1539,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.show_num_global_objects">show_num_global_objects</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1543,7 +1550,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.output_formats">output_formats</span></code></td>
             <td>
-                  <code>(<span title="list">list</span>[<span title="str">str</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="list">list</span>[<span title="str">str</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1554,7 +1561,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.linestyles">linestyles</span></code></td>
             <td>
-                  <code>(<span title="list">list</span>[<span title="str">str</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="list">list</span>[<span title="str">str</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1566,7 +1573,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.bins">bins</span></code></td>
             <td>
-                  <code>(<span title="int">int</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1577,7 +1584,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.norm">norm</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1588,7 +1595,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.underoverflow">underoverflow</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1599,7 +1606,7 @@ configured global object name. By default "Normalised Number of {global_name}".<
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.y_scale">y_scale</span></code></td>
             <td>
-                  <code>(<span title="float">float</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="float">float</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1611,7 +1618,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.figsize">figsize</span></code></td>
             <td>
-                  <code>(<span title="list">list</span>[<span title="float">float</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="list">list</span>[<span title="float">float</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1622,7 +1629,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.logy">logy</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1633,7 +1640,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.legend_location">legend_location</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1644,7 +1651,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.linestyle_legend_location">linestyle_legend_location</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1655,7 +1662,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.linestyle_legend_anchor">linestyle_legend_anchor</span></code></td>
             <td>
-                  <code>(<span title="list">list</span>[<span title="float">float</span>], <span title="optional">optional</span>)</code>
+                  <code>(<span title="list">list</span>[<span title="float">float</span>], optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1666,7 +1673,7 @@ By default 1.5.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.plotting_config.PlottingConfig.output_directory">output_directory</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1799,7 +1806,7 @@ to be set in config.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.ntuple_dir">ntuple_dir</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1811,7 +1818,7 @@ interpreted as relative to base_dir. By default Path("ntuples")</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.components_dir">components_dir</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1823,7 +1830,7 @@ interpreted as relative to base_dir. By default Path("components")</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.out_dir">out_dir</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1835,7 +1842,7 @@ relative to base_dir. By default Path("output")</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.out_fname">out_fname</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1846,7 +1853,7 @@ relative to base_dir. By default Path("output")</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.batch_size">batch_size</span></code></td>
             <td>
-                  <code>(<span title="int">int</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1860,7 +1867,7 @@ distributions. By default 100_000</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_estimate">num_global_objects_estimate</span></code></td>
             <td>
-                  <code>(<span title="int">int</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1872,7 +1879,7 @@ Is equal to 1_000_000 by default.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_estimate_available">num_global_objects_estimate_available</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1887,7 +1894,7 @@ Is equal to num_global_objects_estimate by default, but never less than 1_000_00
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_estimate_hist">num_global_objects_estimate_hist</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1900,7 +1907,7 @@ Is equal to num_global_objects_estimate by default.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_estimate_norm">num_global_objects_estimate_norm</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1913,7 +1920,7 @@ Is equal to num_global_objects_estimate by default.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_estimate_plotting">num_global_objects_estimate_plotting</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1926,7 +1933,7 @@ Is equal to num_global_objects_estimate by default.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.merge_test_samples">merge_test_samples</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1937,7 +1944,7 @@ Is equal to num_global_objects_estimate by default.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.global_name">global_name</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1949,7 +1956,7 @@ By default "jets".</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.class_config">class_config</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1966,7 +1973,7 @@ relative path is resolved against <code>base_dir</code>. Takes precedence over
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.class_category">class_category</span></code></td>
             <td>
-                  <code>(<span title="str">str</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="str">str</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1980,7 +1987,7 @@ this option, class_config must be None.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.num_global_objects_per_output_file">num_global_objects_per_output_file</span></code></td>
             <td>
-                  <code>(<span title="int">int</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="int">int</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1994,7 +2001,7 @@ huge output file.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.skip_checks">skip_checks</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2005,7 +2012,7 @@ huge output file.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.skip_config_copy">skip_config_copy</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2016,7 +2023,7 @@ huge output file.</p>
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.skip_auto_counts">skip_auto_counts</span></code></td>
             <td>
-                  <code>(<span title="bool">bool</span>, <span title="optional">optional</span>)</code>
+                  <code>(<span title="bool">bool</span>, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2028,7 +2035,7 @@ used by the tool which creates the estimate they are solved from. By default Fal
           <tr class="doc-section-item">
             <td><code><span title="upp.classes.preprocessing_config.PreprocessingConfig.vds_dir">vds_dir</span></code></td>
             <td>
-                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span> | None, <span title="optional">optional</span>)</code>
+                  <code>(<span title="pathlib">pathlib</span>.<span title="pathlib.Path">Path</span> | None, optional)</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2133,10 +2140,11 @@ If none is given, virtual datasets is created next to input ntuples</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.sections","navigation.top"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.sections","navigation.top"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
       
         <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
       
