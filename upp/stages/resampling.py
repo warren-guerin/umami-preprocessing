@@ -529,7 +529,7 @@ class Resampling:
                     "[bold green]Checking requested num_global_objects based on a"
                     f" sampling fraction of {sampling_fraction}..."
                 )
-                frac = iter_component.sampling_fraction
+                frac = iter_component.sampling_fraction if self.select_func else 1
                 iter_component.check_num_global_objects(
                     iter_component.num_global_objects,
                     sampling_fraction=frac,
